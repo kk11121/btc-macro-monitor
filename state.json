@@ -96,7 +96,7 @@
   },
   "errors": {},
   "calendar": {
-    "fetched": "2026-11-30T03:23:34+00:00",
+    "fetched": "2026-11-30T23:27:17+00:00",
     "releases": {
       "cpi": [
         "2025-04-10",
@@ -256,9 +256,9 @@
     "date": "2026-11-30"
   },
   "sosovalue": {
-    "remaining_month": 8778,
+    "remaining_month": 8776,
     "limit_month": 10000,
-    "checked_at": "2026-11-30T23:23:34+00:00"
+    "checked_at": "2026-11-30T23:27:21+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
