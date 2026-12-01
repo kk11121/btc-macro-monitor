@@ -71,21 +71,21 @@
     }
   },
   "summary": {
-    "last_date": "2026-12-01",
+    "last_date": "2026-12-02",
     "values": {
-      "dxy": 104.427001953125,
-      "us10y": 4.922999858856201,
-      "nasdaq": 24479.20703125,
-      "vix": 21.959999084472656,
-      "usdt": 173697681396.48267,
-      "usdc": 69177525017.36644,
-      "btc_exchange": 2712043.33662333,
+      "dxy": 104.71499633789062,
+      "us10y": 5.053999900817871,
+      "nasdaq": 24800.046875,
+      "vix": 19.260000228881836,
+      "usdt": 173345424368.74023,
+      "usdc": 68817285754.07933,
+      "btc_exchange": 2721450.17360518,
       "fear_greed": {
-        "value": 19.0,
+        "value": 12.0,
         "zone": "extreme_fear",
-        "date": "2026-11-30"
+        "date": "2026-12-01"
       },
-      "funding_rate": -1.98145452398e-05
+      "funding_rate": 8.16846096383e-05
     }
   },
   "schema_version": 3,
@@ -200,12 +200,12 @@
   },
   "forecasts": {
     "icsa": {
-      "release_date": "2026-11-25",
-      "fetched_at": "2026-11-25T13:27:00+00:00",
+      "release_date": "2026-12-03",
+      "fetched_at": "2026-12-01T22:47:35+00:00",
       "values": {
         "icsa": {
-          "sosovalue": 201000.0,
-          "forexfactory": 201000.0
+          "sosovalue": null,
+          "forexfactory": 192000.0
         }
       }
     },
@@ -225,10 +225,10 @@
       "meeting": "2026-12-09",
       "cut_prob": 0.0,
       "hike_prob": 100.0,
-      "expected_rate": 4.1435,
+      "expected_rate": 4.1528,
       "horizon_meeting": "2027-03-17",
-      "priced_bp": 60.8,
-      "as_of": "2026-11-30T22:47:31+00:00"
+      "priced_bp": 63.0,
+      "as_of": "2026-12-01T22:43:40+00:00"
     },
     "notified": {
       "meeting": "2026-12-09",
@@ -256,9 +256,9 @@
     "date": "2026-12-01"
   },
   "sosovalue": {
-    "remaining_month": 9952,
+    "remaining_month": 9949,
     "limit_month": 10000,
-    "checked_at": "2026-12-01T22:23:36+00:00"
+    "checked_at": "2026-12-01T22:47:36+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
