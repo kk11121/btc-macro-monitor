@@ -58,14 +58,14 @@
       }
     },
     "exchange_netflow": {
-      "date": "2026-11-29",
-      "value": -1345.257765729999,
+      "date": "2026-11-30",
+      "value": 9207.274590910001,
       "source": null,
-      "outside": false,
+      "outside": true,
       "band": {
-        "mean": -2096.865938057222,
-        "low": -12991.541857587505,
-        "high": 8797.80998147306,
+        "mean": -2115.455119600778,
+        "low": -12999.100509403517,
+        "high": 8768.190270201962,
         "samples": 90
       }
     }
@@ -94,12 +94,7 @@
     "date": "2026-10-01",
     "value": 131.312
   },
-  "errors": {
-    "exchange_netflow": {
-      "label": "取引所BTC純流入",
-      "since": "2026-12-01T01:23:32+00:00"
-    }
-  },
+  "errors": {},
   "calendar": {
     "fetched": "2026-11-30T23:27:17+00:00",
     "releases": {
@@ -251,7 +246,7 @@
       "expected_rate": 4.1447,
       "horizon_meeting": "2027-03-17",
       "priced_bp": 60.9,
-      "as_of": "2026-12-01T01:19:22+00:00"
+      "as_of": "2026-12-01T02:19:37+00:00"
     },
     "pre_meeting": {}
   },
@@ -261,9 +256,9 @@
     "date": "2026-11-30"
   },
   "sosovalue": {
-    "remaining_month": 9996,
+    "remaining_month": 9994,
     "limit_month": 10000,
-    "checked_at": "2026-12-01T01:23:32+00:00"
+    "checked_at": "2026-12-01T02:23:40+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
