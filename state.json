@@ -40,7 +40,7 @@
     "value": 4.1
   },
   "icsa": {
-    "release": "2026-11-25",
+    "release": "2026-12-03",
     "date": "2026-11-21",
     "value": 189000.0
   },
@@ -201,7 +201,7 @@
   "forecasts": {
     "icsa": {
       "release_date": "2026-12-03",
-      "fetched_at": "2026-12-02T17:53:04+00:00",
+      "fetched_at": "2026-12-03T13:27:00+00:00",
       "values": {
         "icsa": {
           "sosovalue": null,
@@ -257,22 +257,22 @@
       "meeting": "2026-12-09",
       "cut_prob": 0.0,
       "hike_prob": 100.0,
-      "expected_rate": 4.1428,
+      "expected_rate": 4.1378,
       "horizon_meeting": "2027-03-17",
-      "priced_bp": 62.0,
-      "as_of": "2026-12-03T12:20:08+00:00"
+      "priced_bp": 60.5,
+      "as_of": "2026-12-03T13:22:23+00:00"
     },
     "pre_meeting": {}
   },
   "fed_target": {
     "lower": 3.75,
     "upper": 4.0,
-    "date": "2026-12-02"
+    "date": "2026-12-03"
   },
   "sosovalue": {
-    "remaining_month": 9867,
+    "remaining_month": 9857,
     "limit_month": 10000,
-    "checked_at": "2026-12-03T12:23:31+00:00"
+    "checked_at": "2026-12-03T13:33:03+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
