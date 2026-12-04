@@ -5,9 +5,9 @@
     "value": 337.476
   },
   "nfp": {
-    "release": null,
-    "date": "2026-10-01",
-    "value": 159293.0
+    "release": "2026-12-04",
+    "date": "2026-11-01",
+    "value": 159209.0
   },
   "fomc": {
     "statement": {
@@ -35,9 +35,9 @@
     }
   },
   "unrate": {
-    "release": null,
-    "date": "2026-10-01",
-    "value": 4.1
+    "release": "2026-12-04",
+    "date": "2026-11-01",
+    "value": 4.0
   },
   "icsa": {
     "release": "2026-12-03",
@@ -221,7 +221,7 @@
     },
     "employment": {
       "release_date": "2026-12-04",
-      "fetched_at": "2026-12-03T21:51:15+00:00",
+      "fetched_at": "2026-12-04T13:27:00+00:00",
       "values": {
         "nfp": {
           "sosovalue": null,
@@ -259,20 +259,20 @@
       "hike_prob": 100.0,
       "expected_rate": 4.1562,
       "horizon_meeting": "2027-03-17",
-      "priced_bp": 64.9,
-      "as_of": "2026-12-04T12:20:08+00:00"
+      "priced_bp": 65.4,
+      "as_of": "2026-12-04T13:20:11+00:00"
     },
     "pre_meeting": {}
   },
   "fed_target": {
     "lower": 3.75,
     "upper": 4.0,
-    "date": "2026-12-03"
+    "date": "2026-12-04"
   },
   "sosovalue": {
-    "remaining_month": 9804,
+    "remaining_month": 9801,
     "limit_month": 10000,
-    "checked_at": "2026-12-04T12:23:34+00:00"
+    "checked_at": "2026-12-04T13:27:00+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
