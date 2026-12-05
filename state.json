@@ -46,14 +46,14 @@
   },
   "flows": {
     "spot_etf": {
-      "date": "2026-12-03",
-      "value": -715607611.595,
+      "date": "2026-12-04",
+      "value": -535599577.09,
       "source": "sosovalue",
-      "outside": true,
+      "outside": false,
       "band": {
-        "mean": -8023106.05883333,
-        "low": -653450908.7344321,
-        "high": 637404696.6167654,
+        "mean": -15421475.476555552,
+        "low": -677825928.9526289,
+        "high": 646982977.9995177,
         "samples": 90
       }
     },
@@ -260,7 +260,7 @@
       "expected_rate": 4.136,
       "horizon_meeting": "2027-03-17",
       "priced_bp": 60.2,
-      "as_of": "2026-12-05T04:22:08+00:00"
+      "as_of": "2026-12-05T05:20:09+00:00"
     },
     "pre_meeting": {}
   },
@@ -270,9 +270,9 @@
     "date": "2026-12-04"
   },
   "sosovalue": {
-    "remaining_month": 9765,
+    "remaining_month": 9763,
     "limit_month": 10000,
-    "checked_at": "2026-12-05T04:23:29+00:00"
+    "checked_at": "2026-12-05T05:23:28+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
