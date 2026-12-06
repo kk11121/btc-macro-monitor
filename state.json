@@ -94,12 +94,7 @@
     "date": "2026-10-01",
     "value": 131.312
   },
-  "errors": {
-    "cpi": {
-      "label": "CPI",
-      "since": "2026-12-06T00:12:14+00:00"
-    }
-  },
+  "errors": {},
   "calendar": {
     "fetched": "2026-12-05T07:23:33+00:00",
     "releases": {
@@ -265,7 +260,7 @@
       "expected_rate": 4.136,
       "horizon_meeting": "2027-03-17",
       "priced_bp": 60.2,
-      "as_of": "2026-12-06T00:10:24+00:00"
+      "as_of": "2026-12-06T00:23:34+00:00"
     },
     "pre_meeting": {}
   },
@@ -275,9 +270,9 @@
     "date": "2026-12-05"
   },
   "sosovalue": {
-    "remaining_month": 9719,
+    "remaining_month": 9717,
     "limit_month": 10000,
-    "checked_at": "2026-12-06T00:12:13+00:00"
+    "checked_at": "2026-12-06T00:23:35+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
