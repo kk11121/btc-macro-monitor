@@ -127,3 +127,38 @@ def test_statement_send_failure_does_not_block_minutes(make_runtime, sender, mon
     assert rt.notification_failed is True
 
 
+
+
+# ── 通知の記録の価格の基準（発表時刻）─────────────────────────────────────────
+
+
+def _logged(rt, tmp_path):
+    import alert_log
+
+    rt.alert_log_path = tmp_path / "alerts.jsonl"
+    return lambda: alert_log.read(rt.alert_log_path)
+
+
+def test_statement_record_uses_meeting_day_2pm_eastern(make_runtime, sender, monkeypatch,
+                                                       tmp_path):
+    rt = make_runtime(_state_fomc(minutes_date="2026-10-28"))
+    rows = _logged(rt, tmp_path)
+    _fomc(monkeypatch, content="something else")
+    record = {}
+    monkeypatch.setattr(rt, "send", lambda message, rec=None: record.update(rec or {}))
+    fomc_alerts.check_documents(rt)
+    assert record["price_at"] == "2026-12-09T19:00:00+00:00"  # 12/9 14:00 米東部（冬時間）
+    assert rows() == []
+
+
+def test_minutes_record_uses_three_weeks_after_meeting(make_runtime, sender, monkeypatch):
+    rt = make_runtime(_state_fomc(statement_date="2026-12-09"))
+    _fomc(monkeypatch)
+    monkeypatch.setattr(
+        fomc_alerts.summarizer, "summarize_minutes",
+        lambda content, date: {"judgment": "弱気", "emoji": "🔴", "summary": "要約"},
+    )
+    record = {}
+    monkeypatch.setattr(rt, "send", lambda message, rec=None: record.update(rec or {}))
+    fomc_alerts.check_documents(rt)
+    assert record["price_at"] == "2026-11-18T19:00:00+00:00"  # 10/28 の21日後 14:00 米東部

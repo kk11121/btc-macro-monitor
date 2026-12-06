@@ -16,7 +16,7 @@ import forecasts
 import notifier
 import rules
 from fetchers import bls, fred, sosovalue
-from release_calendar import JST, at_eastern
+from release_calendar import JST, at_eastern, scheduled_utc
 from runtime import Runtime
 
 logger = logging.getLogger(__name__)
@@ -367,7 +367,14 @@ def build_report(snapshot: dict, forecast_values: dict, release_date: str) -> di
             "source": snapshot["source"], "message": message}
 
 
+def _release_utc(report: dict) -> str | None:
+    """発表時刻（UTC）。計算できなければ None（通知は止めない）。"""
+    spec = config.RELEASES.get(report.get("release"), {})
+    return scheduled_utc(report.get("release_date"), spec.get("time_et", config.RELEASE_TIME_ET))
+
+
 def alert_record(report: dict) -> dict:
+    """通知の記録。price_at（発表時刻）は計算できなければ None で、通知の時刻が基準になる。"""
     decisive = report["decisive"]
     return {
         "indicator": report["release"], "kind": "immediate",
@@ -375,6 +382,7 @@ def alert_record(report: dict) -> dict:
         "verdict": report["verdict"].label, "outcome": decisive["outcome"],
         "period": report["period"], "release_date": report["release_date"],
         "source": report["source"],
+        "price_at": _release_utc(report),
     }
 
 

@@ -60,7 +60,7 @@ def test_calendar_staleness():
 def test_refresh_keeps_old_dates_for_a_failed_release(make_runtime, sender, monkeypatch):
     rt = make_runtime({"calendar": {"fetched": None, "releases": {"icsa": ["2026-11-12"]}}})
 
-    def fetch(release_id, limit):
+    def fetch(release_id, start, end):
         if release_id == 180:
             raise RuntimeError("down")
         return ["2026-12-10"]

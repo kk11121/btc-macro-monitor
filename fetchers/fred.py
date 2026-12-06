@@ -1,6 +1,6 @@
 import logging
 import os
-from datetime import datetime
+from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
 import requests
@@ -13,6 +13,7 @@ FRED_OBSERVATIONS_URL = "https://api.stlouisfed.org/fred/series/observations"
 FRED_SERIES_URL = "https://api.stlouisfed.org/fred/series"
 FRED_RELEASE_DATES_URL = "https://api.stlouisfed.org/fred/release/dates"
 EASTERN = ZoneInfo("America/New_York")
+RELEASE_DATES_LIMIT = 1000  # FRED の1回の上限
 MISSING_ROW_MARGIN = 3  # FRED の limit は欠測（"."）の行も数えるので、余分に取って切り詰める
 
 # FRED から取得する全系列。
@@ -85,22 +86,29 @@ def fetch_release_date(key: str) -> str:
     return updated.astimezone(EASTERN).date().isoformat()
 
 
-def fetch_release_dates(release_id: int, limit: int = 20) -> list[str]:
+def fetch_release_dates(release_id: int, start: date, end: date) -> list[str]:
     """
-    公式の発表予定日を古い順に返す。先の予定日は include_release_dates_with_no_data で入る。
-    新しい順に取るので、先の予定と直近の発表が含まれる。
+    start から end まで（両端を含む）の公式の発表予定日を古い順に返す。
+    先の予定日は include_release_dates_with_no_data で入る。期間を realtime_start・
+    realtime_end で指定するので、先の予定が増えても直近の発表が押し出されない。
+    返ってきた日付も手元で期間内に絞る。
     """
     body = _request(
         FRED_RELEASE_DATES_URL,
         f"release {release_id}",
         {
             "release_id": release_id,
+            "realtime_start": start.isoformat(),
+            "realtime_end": end.isoformat(),
             "include_release_dates_with_no_data": "true",
-            "sort_order": "desc",
-            "limit": limit,
+            "sort_order": "asc",
+            "limit": RELEASE_DATES_LIMIT,
         },
     )
-    dates = sorted({valid_calendar_date(item["date"]) for item in body.get("release_dates", [])})
+    first, last = start.isoformat(), end.isoformat()
+    dates = sorted({day for day in (valid_calendar_date(item["date"])
+                                    for item in body.get("release_dates", []))
+                    if first <= day <= last})
     if not dates:
         raise ValueError(f"No release dates returned for release {release_id}")
     return dates

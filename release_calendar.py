@@ -30,23 +30,58 @@ def is_stale(calendar: dict | None, now: datetime) -> bool:
     return age > timedelta(hours=config.CALENDAR_REFRESH_HOURS)
 
 
+def calendar_window(now: datetime) -> tuple[date, date]:
+    """FRED から取る日程の期間：米東部の今日の CALENDAR_PAST_DAYS 前から CALENDAR_FUTURE_DAYS 先。"""
+    today = now.astimezone(EASTERN).date()
+    return (today - timedelta(days=config.CALENDAR_PAST_DAYS),
+            today + timedelta(days=config.CALENDAR_FUTURE_DAYS))
+
+
 def refresh(rt: Runtime, now: datetime) -> None:
     """FRED から発表日程を取り直す。指標ごとに失敗を切り離し、取れた分だけ更新する。"""
     calendar = rt.store.get("calendar", default={}) or {}
     releases = dict(calendar.get("releases") or {})
+    start, end = calendar_window(now)
+    fetched: dict[str, bool] = {}
     for key, spec in config.RELEASES.items():
         box: list[str] = []
         ok = rt.guard(
             f"calendar_{key}", f"発表日程（{spec['label']}）",
             lambda spec=spec, box=box: box.extend(
-                fred.fetch_release_dates(spec["release_id"], config.CALENDAR_ROWS)),
+                fred.fetch_release_dates(spec["release_id"], start, end)),
         )
         if ok:
             releases[key] = box
+        fetched[key] = ok
     rt.store.set(
         ("calendar",),
         {**calendar, "releases": releases, "fetched": now.isoformat(timespec="seconds")},
     )
+    for key, spec in config.RELEASES.items():
+        if not fetched.get(key):
+            continue  # 取得の失敗はすでに通知している。古い控えで二重に知らせない
+        within = upcoming_days(key)
+        rt.guard(
+            f"calendar_{key}_upcoming", f"発表日程（{spec['label']}の先{within}日の予定）",
+            lambda key=key, within=within: check_upcoming(releases.get(key) or [], now, within),
+        )
+
+
+def upcoming_days(key: str) -> int:
+    """先の予定を確かめる日数。毎週の新規失業保険申請は短く、月次の発表は長く見る。"""
+    return config.ICSA_UPCOMING_DAYS if key == "icsa" else config.RELEASE_UPCOMING_DAYS
+
+
+def check_upcoming(days: list[str], now: datetime, within: int) -> None:
+    """
+    予定が米東部の今日から within 日先までにあるか。なければ例外（rt.guard がエラー通知にする）。
+    FRED に翌年の予定がまだ入っていないときなどに気づくため。
+    """
+    today = now.astimezone(EASTERN).date()
+    first = today.isoformat()
+    last = (today + timedelta(days=within)).isoformat()
+    if not any(first <= day <= last for day in days):
+        raise ValueError(f"no release scheduled between {first} and {last}")
 
 
 def remember_meetings(rt: Runtime, meeting_dates: list[str]) -> None:
@@ -70,6 +105,25 @@ def at_eastern(day: str, hour_minute: tuple[int, int]) -> datetime:
     return datetime.combine(date.fromisoformat(day), time(hour, minute), tzinfo=EASTERN)
 
 
+def scheduled_utc(day: str | None, hour_minute: tuple[int, int]) -> str | None:
+    """
+    米東部の発表時刻を UTC の ISO 形式で返す（通知の記録の price_at に使う）。
+    日付を読めなければ None（通知は止めず、記録は通知の時刻を基準にする）。
+    """
+    try:
+        return at_eastern(str(day), hour_minute).astimezone(timezone.utc).isoformat(
+            timespec="seconds")
+    except (TypeError, ValueError, OverflowError):
+        logger.warning("発表時刻を計算できません: %r", day)
+        return None
+
+
+def minutes_day(meeting: str) -> str:
+    """議事録の公表日（会合日の FOMC_MINUTES_DELAY_DAYS 後）。"""
+    return (date.fromisoformat(meeting)
+            + timedelta(days=config.FOMC_MINUTES_DELAY_DAYS)).isoformat()
+
+
 def all_events(state: dict) -> list[dict]:
     """
     分かっている全ての発表を時刻順に返す。
@@ -84,14 +138,13 @@ def all_events(state: dict) -> list[dict]:
             events.append({"key": key, "label": spec["label"], "date_et": day,
                            "at": at_eastern(day, spec["time_et"])})
     for meeting in meeting_dates(state):
-        minutes_day = (date.fromisoformat(meeting)
-                       + timedelta(days=config.FOMC_MINUTES_DELAY_DAYS)).isoformat()
+        minutes_on = minutes_day(meeting)
         events.append({"key": "fomc_statement", "label": FOMC_LABELS["fomc_statement"],
                        "date_et": meeting, "meeting": meeting,
                        "at": at_eastern(meeting, config.FOMC_TIME_ET)})
         events.append({"key": "fomc_minutes", "label": FOMC_LABELS["fomc_minutes"],
-                       "date_et": minutes_day, "meeting": meeting,
-                       "at": at_eastern(minutes_day, config.FOMC_TIME_ET)})
+                       "date_et": minutes_on, "meeting": meeting,
+                       "at": at_eastern(minutes_on, config.FOMC_TIME_ET)})
     return sorted(events, key=lambda e: e["at"])
 
 

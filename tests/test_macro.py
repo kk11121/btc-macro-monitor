@@ -349,3 +349,29 @@ def test_is_new_compares_period_with_state():
 )
 def test_week_ending_before(release_date, week_end):
     assert macro.week_ending_before(release_date) == week_end
+
+
+# ── 通知の記録の価格の基準（発表時刻）─────────────────────────────────────────
+
+
+def test_alert_record_carries_release_time_in_utc():
+    snapshot = {"release": "icsa", "source": "sosovalue", "actual": 200000.0,
+                "previous": 189000.0}
+    report = macro.build_report(snapshot, {}, "2026-11-19")
+    assert macro.alert_record(report)["price_at"] == "2026-11-19T13:30:00+00:00"
+
+
+def test_broken_release_date_still_sends_with_notification_time(make_runtime, sender,
+                                                                 monkeypatch, tmp_path):
+    import alert_log
+
+    rt = make_runtime({})
+    rt.alert_log_path = tmp_path / "alerts.jsonl"
+    snapshot = {"release": "icsa", "source": "sosovalue", "actual": 200000.0,
+                "previous": 189000.0}
+    report = {**macro.build_report(snapshot, {}, "2026-11-19"), "release_date": "2026-13-45"}
+    monkeypatch.setattr(macro, "save_release", lambda *args: None)
+    macro.publish(rt, report)
+    assert len(sender.messages) == 1
+    row = alert_log.read(rt.alert_log_path)[0]
+    assert row["price_basis"] == "notified" and row["price_at"] == row["ts"]

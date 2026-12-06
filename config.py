@@ -77,7 +77,10 @@ RELEASES: dict[str, dict] = {
     "core_pce": {"release_id": 54, "label": "コアPCE", "time_et": RELEASE_TIME_ET},
 }
 CALENDAR_REFRESH_HOURS = 20   # 発表日程の控えがこれより古ければ取り直す
-CALENDAR_ROWS = 20            # FRED から取る日程の件数（新しい順。先の予定が先頭に来る）
+CALENDAR_PAST_DAYS = 60       # FRED から取る日程の期間：米東部の今日のこの日数前から
+CALENDAR_FUTURE_DAYS = 90     # この日数先まで（先の予定が増えても直近の分が落ちない）
+ICSA_UPCOMING_DAYS = 8        # 新規失業保険申請の予定がこの日数先までに1件もなければエラー通知
+RELEASE_UPCOMING_DAYS = 40    # CPI・雇用統計・コアPCE の予定がこの日数先までに1件もなければエラー通知
 
 # ── 予想値 ─────────────────────────────────────────────────────────────────
 # 単位："percent"（%）、"thousands"（千人）、"count"（件）
@@ -137,10 +140,12 @@ BLS_SERIES: dict[str, str] = {
 }
 
 # ── 検証（通知の記録と月次レポート）───────────────────────────────────────
-PRICE_HORIZONS_HOURS = (1, 24, 72)  # 通知後の BTC 価格を書き足す時間
+PRICE_HORIZONS_HOURS = (1, 24, 72)  # 通知後の BTC 価格を書き足す時間（基準の時刻から）
 PRICE_FILL_MAX_AGE_DAYS = 120       # これより古い行の空欄は埋めにいかない
-MONTHLY_MIN_SAMPLES = 3             # 見直し候補に挙げる最低件数
-MONTHLY_REVIEW_HIT_RATE = 0.5       # 当たり率がこれ未満なら見直し候補
+PRICE_AT_MAX_LAG_DAYS = 7           # 発表時刻が通知のこの日数より前なら日付のずれとみなす
+MONTHLY_MIN_SAMPLES = 20            # 見直し候補に挙げる最低件数（累計・中立と価格なしを除く）
+MONTHLY_REVIEW_HIT_RATE = 0.30      # 累計の当たり率がこれ以下なら見直し候補
+MONTHLY_REVIEW_HORIZON_HOURS = 24   # 見直し候補の判定に使う当たり率（何時間後か）
 
 # ── Claude（FOMC議事録の要約のみ）─────────────────────────────────────────
 SUMMARY_MODEL = "claude-sonnet-5-5"

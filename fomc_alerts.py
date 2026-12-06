@@ -71,9 +71,21 @@ def publish_statement(rt: Runtime, document: dict) -> None:
     lines.append(f"🔗 {document['url']}")
     title = f"FOMC声明（{notifier.format_day(document['date'])}）"
     record = {"indicator": "fomc_statement", "kind": "immediate",
-              "actual": decision, "compared": pre, "verdict": verdict.label}
+              "actual": decision, "compared": pre, "verdict": verdict.label,
+              "price_at": release_calendar.scheduled_utc(document["date"],
+                                                         config.FOMC_TIME_ET)}
     rt.send(notifier.format_alert(title, verdict, lines), record)
     rt.store.set(("fomc", "statement"), document)
+
+
+def _minutes_release_utc(meeting: str) -> str | None:
+    """議事録の公表時刻（会合日の21日後 14:00 米東部）。計算できなければ None。"""
+    try:
+        day = release_calendar.minutes_day(meeting)
+    except (TypeError, ValueError, OverflowError):
+        logger.warning("議事録の公表日を計算できません: %r", meeting)
+        return None
+    return release_calendar.scheduled_utc(day, config.FOMC_TIME_ET)
 
 
 def publish_minutes(rt: Runtime, document: dict) -> None:
@@ -81,7 +93,8 @@ def publish_minutes(rt: Runtime, document: dict) -> None:
     verdict = Verdict(summary["judgment"], summary["emoji"])
     title = f"FOMC議事録（{notifier.format_day(document['date'])}会合）"
     record = {"indicator": "fomc_minutes", "kind": "immediate", "actual": None,
-              "compared": None, "verdict": verdict.label}
+              "compared": None, "verdict": verdict.label,
+              "price_at": _minutes_release_utc(document["date"])}
     rt.send(notifier.format_alert(title, verdict, [summary["summary"], f"🔗 {document['url']}"]),
             record)
     rt.store.set(("fomc", "minutes"), document)

@@ -1,6 +1,6 @@
 """Phase B で足した取得先（SoSoValue の共通処理、ForexFactory、BLS、OKX、FRED の日程）。"""
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import pytest
 import requests
@@ -157,7 +157,8 @@ def test_bls_parses_months_and_skips_missing(monkeypatch):
     rows = bls.fetch_series(["LNS14000000"], today=datetime(2026, 11, 13).date())
     assert rows["LNS14000000"] == [{"date": "2026-10-01", "value": 4.1},
                                    {"date": "2025-09-01", "value": 4.4}]
-    assert calls[0]["json"]["startyear"] == "2025"
+    assert calls[0]["json"]["startyear"] == "2024"  # 1月・2月発表でも前年比の基準月まで届く
+    assert calls[0]["json"]["endyear"] == "2026"
     assert calls[0]["json"]["registrationkey"] == "BLSKEY"
 
 
@@ -189,9 +190,9 @@ def test_bls_missing_series_raises(monkeypatch):
 # ── OKX ───────────────────────────────────────────────────────────────────────
 
 
-def _candle(hour, close, confirm="1"):
-    ts = int(datetime(2026, 11, 13, hour, tzinfo=timezone.utc).timestamp() * 1000)
-    return [str(ts), "0", "0", "0", str(close), "0", "0", "0", confirm]
+def _candle(hour, close, confirm="1", minute=0, open_=0):
+    ts = int(datetime(2026, 11, 13, hour, minute, tzinfo=timezone.utc).timestamp() * 1000)
+    return [str(ts), str(open_), "0", "0", str(close), "0", "0", "0", confirm]
 
 
 def test_okx_closes_keep_only_confirmed_candles_in_range(monkeypatch):
@@ -205,6 +206,15 @@ def test_okx_closes_keep_only_confirmed_candles_in_range(monkeypatch):
                       datetime(2026, 11, 13, 4, tzinfo=timezone.utc): 104.0}
 
 
+def test_okx_hourly_candles_return_open_and_close(monkeypatch):
+    page = {"code": "0", "data": [_candle(4, 104, open_=103.5), _candle(3, 103, open_=102.5)]}
+    _stub(monkeypatch, "get", [_Resp(page)])
+    candles = okx.fetch_hourly_candles(datetime(2026, 11, 13, 3, tzinfo=timezone.utc),
+                                       datetime(2026, 11, 13, 4, tzinfo=timezone.utc))
+    assert candles[datetime(2026, 11, 13, 4, tzinfo=timezone.utc)] == {"open": 103.5,
+                                                                       "close": 104.0}
+
+
 def test_okx_pages_backwards_until_start(monkeypatch):
     pages = [_Resp({"code": "0", "data": [_candle(9, 9), _candle(8, 8)]}),
              _Resp({"code": "0", "data": [_candle(7, 7), _candle(6, 6)]})]
@@ -215,24 +225,98 @@ def test_okx_pages_backwards_until_start(monkeypatch):
     assert len(calls) == 2
 
 
+def test_okx_long_span_is_not_cut_by_a_fixed_page_limit(monkeypatch):
+    """1年を超える累計でも、期間から決めたページ数で最初まで届く。"""
+    def fake(url, params, timeout):
+        after = int(params["after"])
+        data = [[str(after - i * 3_600_000), "1", "0", "0", "1", "0", "0", "0", "1"]
+                for i in range(1, okx.PAGE_LIMIT + 1)]
+        return _Resp({"code": "0", "data": data})
+
+    monkeypatch.setattr(requests, "get", fake)
+    end = datetime(2026, 11, 30, tzinfo=timezone.utc)
+    start = end - timedelta(days=400)
+    sleeps = []
+    candles = okx.fetch_hourly_candles(start, end, sleep=sleeps.append)
+    assert min(candles) == start and max(candles) == end
+    assert len(candles) == 400 * 24 + 1
+    assert len(sleeps) >= 96 and all(s >= okx.MINUTE_REQUEST_INTERVAL for s in sleeps)
+
+
+def test_okx_minute_opens_short_candle_keeps_what_was_fetched(monkeypatch):
+    m1 = datetime(2026, 11, 13, 13, 30, tzinfo=timezone.utc)
+    _stub(monkeypatch, "get", [_Resp({"code": "0", "data": [_minute_candle(m1, 100.5)]}),
+                               _Resp({"code": "0", "data": [_minute_candle(
+                                   m1 + timedelta(hours=1), 101.0)[:2]]})])  # 欄が足りない
+    with pytest.raises(okx.PartialFetchError) as info:
+        okx.fetch_minute_opens([m1, m1 + timedelta(hours=1)], sleep=lambda s: None)
+    assert info.value.opens == {m1: 100.5}
+
+
+def _minute_candle(moment, open_, confirm="1"):
+    return [str(int(moment.timestamp() * 1000)), str(open_), "0", "0", "0", "0", "0", "0",
+            confirm]
+
+
+def test_okx_minute_opens_ask_each_minute_and_keep_confirmed_exact_ones(monkeypatch):
+    m1 = datetime(2026, 11, 13, 13, 30, tzinfo=timezone.utc)
+    m2 = m1 + timedelta(hours=1)
+    m3 = m1 + timedelta(hours=2)
+    responses = {
+        m1: [_minute_candle(m1, 100.5)],
+        m2: [_minute_candle(m2 - timedelta(minutes=1), 99.0)],  # その分の足がない
+        m3: [_minute_candle(m3, 101.0, confirm="0")],           # まだ確定していない
+    }
+    calls = []
+
+    def fake(url, params, timeout):
+        calls.append(params)
+        wanted = datetime.fromtimestamp(int(params["after"]) / 1000, timezone.utc)             - timedelta(minutes=1)
+        return _Resp({"code": "0", "data": responses[wanted]})
+
+    monkeypatch.setattr(requests, "get", fake)
+    sleeps = []
+    opens = okx.fetch_minute_opens([m1 + timedelta(seconds=40), m2, m3, m1], sleep=sleeps.append)
+    assert opens == {m1: 100.5}
+    assert len(calls) == 3  # 同じ分は1回だけ
+    assert calls[0]["bar"] == "1m"
+    assert calls[0]["after"] == str(int((m1 + timedelta(minutes=1)).timestamp() * 1000))
+    assert len(sleeps) == 2 and all(s >= okx.MINUTE_REQUEST_INTERVAL for s in sleeps)
+
+
+def test_okx_minute_opens_error_keeps_what_was_fetched(monkeypatch):
+    m1 = datetime(2026, 11, 13, 13, 30, tzinfo=timezone.utc)
+    _stub(monkeypatch, "get", [_Resp({"code": "0", "data": [_minute_candle(m1, 100.5)]}),
+                               _Resp(None, status=429)])
+    with pytest.raises(okx.PartialFetchError) as info:
+        okx.fetch_minute_opens([m1, m1 + timedelta(hours=1)], sleep=lambda s: None)
+    assert info.value.opens == {m1: 100.5}
+    assert "429" in str(info.value)
+
+
 # ── FRED の発表日程と誘導目標 ───────────────────────────────────────────────────
 
 
-def test_fred_release_dates_allow_future_dates(monkeypatch):
+def test_fred_release_dates_ask_for_the_period_and_keep_only_it(monkeypatch):
     monkeypatch.setenv("FRED_API_KEY", "FRED")
     payload = {"release_dates": [{"release_id": 10, "date": "2026-12-10"},
-                                 {"release_id": 10, "date": "2026-11-10"}]}
+                                 {"release_id": 10, "date": "2026-11-10"},
+                                 {"release_id": 10, "date": "2027-06-10"}]}
     calls = _stub(monkeypatch, "get", [_Resp(payload)])
-    assert fred.fetch_release_dates(10) == ["2026-11-10", "2026-12-10"]
-    assert calls[0]["params"]["include_release_dates_with_no_data"] == "true"
-    assert calls[0]["params"]["release_id"] == 10
+    dates = fred.fetch_release_dates(10, date(2026, 9, 17), date(2027, 2, 14))
+    assert dates == ["2026-11-10", "2026-12-10"]
+    params = calls[0]["params"]
+    assert params["include_release_dates_with_no_data"] == "true"
+    assert params["release_id"] == 10
+    assert params["realtime_start"] == "2026-09-17" and params["realtime_end"] == "2027-02-14"
+    assert params["sort_order"] == "asc" and params["limit"] == 1000
 
 
 def test_fred_release_dates_error_hides_key(monkeypatch):
     monkeypatch.setenv("FRED_API_KEY", "FRED-SECRET")
     _stub(monkeypatch, "get", [_Resp(None, status=500)])
     with pytest.raises(RuntimeError) as info:
-        fred.fetch_release_dates(10)
+        fred.fetch_release_dates(10, date(2026, 9, 17), date(2027, 2, 14))
     assert "SECRET" not in str(info.value)
 
 

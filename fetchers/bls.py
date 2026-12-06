@@ -17,6 +17,7 @@ logger = logging.getLogger(__name__)
 
 API_URL = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
 SUCCESS = "REQUEST_SUCCEEDED"
+YEARS_BACK = 2  # 前々年から取る
 MONTHLY_PERIODS = {f"M{month:02d}" for month in range(1, 13)}  # M13 は年平均なので除く
 
 
@@ -40,7 +41,8 @@ def _rows(series: dict) -> list[dict]:
 
 def fetch_series(series_ids: list[str], today: date | None = None) -> dict[str, list[dict]]:
     """
-    前年と今年の月次の値を系列ごとに返す（前年比の基準月まで届く）。
+    前々年から今年までの月次の値を系列ごとに返す。1月発表（12月分）でも、
+    先月（11月分）の前年比の基準（前々年11月）まで届く。
 
     Returns:
         {series_id: [{"date": "YYYY-MM-01", "value": float}, ...]}
@@ -51,7 +53,7 @@ def fetch_series(series_ids: list[str], today: date | None = None) -> dict[str, 
     year = (today or date.today()).year
     payload = {
         "seriesid": series_ids,
-        "startyear": str(year - 1),
+        "startyear": str(year - YEARS_BACK),
         "endyear": str(year),
         "registrationkey": api_key,
     }
