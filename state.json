@@ -205,20 +205,20 @@
       "hike_prob": 100.0,
       "expected_rate": 4.1385,
       "horizon_meeting": "2027-03-17",
-      "priced_bp": 60.5,
-      "as_of": "2026-12-07T12:23:35+00:00"
+      "priced_bp": 60.0,
+      "as_of": "2026-12-07T13:21:51+00:00"
     },
     "pre_meeting": {}
   },
   "fed_target": {
     "lower": 3.75,
     "upper": 4.0,
-    "date": "2026-12-06"
+    "date": "2026-12-07"
   },
   "sosovalue": {
-    "remaining_month": 9635,
+    "remaining_month": 9633,
     "limit_month": 10000,
-    "checked_at": "2026-12-07T12:23:36+00:00"
+    "checked_at": "2026-12-07T13:23:35+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
