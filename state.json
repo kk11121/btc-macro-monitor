@@ -58,14 +58,14 @@
       }
     },
     "exchange_netflow": {
-      "date": "2026-12-05",
-      "value": -2170.3312128399994,
+      "date": "2026-12-06",
+      "value": -345203.64843108,
       "source": null,
-      "outside": false,
+      "outside": true,
       "band": {
-        "mean": -1303.3374358184444,
-        "low": -14998.950243503019,
-        "high": 12392.27537186613,
+        "mean": -1286.5152555662223,
+        "low": -14974.015290062664,
+        "high": 12400.984778930218,
         "samples": 90
       }
     }
@@ -98,10 +98,6 @@
     "calendar_employment_upcoming": {
       "label": "発表日程（雇用統計の先40日の予定）",
       "since": "2026-12-06T23:25:11+00:00"
-    },
-    "exchange_netflow": {
-      "label": "取引所BTC純流入",
-      "since": "2026-12-07T02:23:30+00:00"
     }
   },
   "calendar": {
@@ -210,7 +206,7 @@
       "expected_rate": 4.1378,
       "horizon_meeting": "2027-03-17",
       "priced_bp": 61.0,
-      "as_of": "2026-12-07T02:21:49+00:00"
+      "as_of": "2026-12-07T03:21:11+00:00"
     },
     "pre_meeting": {}
   },
@@ -220,9 +216,9 @@
     "date": "2026-12-06"
   },
   "sosovalue": {
-    "remaining_month": 9657,
+    "remaining_month": 9655,
     "limit_month": 10000,
-    "checked_at": "2026-12-07T02:23:29+00:00"
+    "checked_at": "2026-12-07T03:23:28+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
