@@ -21,7 +21,7 @@
   },
   "market": {
     "vix": {
-      "value": 24.18000030517578
+      "value": 21.6200008392334
     }
   },
   "liquidity": {
@@ -214,7 +214,7 @@
       "expected_rate": 4.1378,
       "horizon_meeting": "2027-03-17",
       "priced_bp": 61.4,
-      "as_of": "2026-12-08T18:18:59+00:00"
+      "as_of": "2026-12-08T19:20:05+00:00"
     },
     "pre_meeting": {}
   },
@@ -224,9 +224,9 @@
     "date": "2026-12-08"
   },
   "sosovalue": {
-    "remaining_month": 9571,
+    "remaining_month": 9569,
     "limit_month": 10000,
-    "checked_at": "2026-12-08T18:23:34+00:00"
+    "checked_at": "2026-12-08T19:23:34+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
