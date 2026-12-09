@@ -224,17 +224,17 @@
       "meeting": "2026-12-09",
       "cut_prob": 0.0,
       "hike_prob": 100.0,
-      "expected_rate": 4.1385,
+      "expected_rate": 4.1378,
       "horizon_meeting": "2027-03-17",
       "priced_bp": 60.9,
-      "as_of": "2026-12-09T13:20:14+00:00"
+      "as_of": "2026-12-09T14:23:33+00:00"
     },
     "pre_meeting": {
       "2026-12-09": {
         "cut_prob": 0.0,
         "hike_prob": 100.0,
-        "expected_rate": 4.1385,
-        "as_of": "2026-12-09T13:20:14+00:00"
+        "expected_rate": 4.1378,
+        "as_of": "2026-12-09T14:23:33+00:00"
       }
     }
   },
@@ -244,9 +244,9 @@
     "date": "2026-12-09"
   },
   "sosovalue": {
-    "remaining_month": 9522,
+    "remaining_month": 9520,
     "limit_month": 10000,
-    "checked_at": "2026-12-09T13:23:32+00:00"
+    "checked_at": "2026-12-09T14:23:34+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
