@@ -71,21 +71,21 @@
     }
   },
   "summary": {
-    "last_date": "2026-12-09",
+    "last_date": "2026-12-10",
     "values": {
-      "dxy": 104.7300033569336,
-      "us10y": 5.004000186920166,
-      "nasdaq": 24026.10546875,
-      "vix": 21.829999923706055,
+      "dxy": 104.5739974975586,
+      "us10y": 4.936999797821045,
+      "nasdaq": 24063.3828125,
+      "vix": 20.729999542236328,
       "usdt": 171893315991.7403,
-      "usdc": 69288035906.84526,
-      "btc_exchange": 2766400.43841715,
+      "usdc": 69697655052.61809,
+      "btc_exchange": 2769854.66634056,
       "fear_greed": {
-        "value": 7.0,
+        "value": 5.0,
         "zone": "extreme_fear",
-        "date": "2026-12-08"
+        "date": "2026-12-09"
       },
-      "funding_rate": -4.6497766562e-06
+      "funding_rate": -2.44690887501e-05
     }
   },
   "schema_version": 3,
@@ -146,7 +146,7 @@
   "forecasts": {
     "icsa": {
       "release_date": "2026-12-10",
-      "fetched_at": "2026-12-08T22:47:35+00:00",
+      "fetched_at": "2026-12-09T22:47:34+00:00",
       "values": {
         "icsa": {
           "sosovalue": null,
@@ -180,7 +180,7 @@
     },
     "cpi": {
       "release_date": "2026-12-10",
-      "fetched_at": "2026-12-08T22:47:34+00:00",
+      "fetched_at": "2026-12-09T22:47:34+00:00",
       "values": {
         "core_cpi_mom": {
           "sosovalue": null,
@@ -203,13 +203,13 @@
   },
   "fomc_outlook": {
     "morning": {
-      "meeting": "2026-12-09",
+      "meeting": "2027-01-27",
       "cut_prob": 0.0,
       "hike_prob": 100.0,
-      "expected_rate": 4.137,
-      "horizon_meeting": "2027-03-17",
-      "priced_bp": 61.9,
-      "as_of": "2026-12-08T22:43:03+00:00"
+      "expected_rate": 4.3087,
+      "horizon_meeting": "2027-04-28",
+      "priced_bp": 70.4,
+      "as_of": "2026-12-09T22:44:02+00:00"
     },
     "notified": {
       "meeting": "2027-01-27",
@@ -244,9 +244,9 @@
     "date": "2026-12-09"
   },
   "sosovalue": {
-    "remaining_month": 9501,
+    "remaining_month": 9494,
     "limit_month": 10000,
-    "checked_at": "2026-12-09T22:23:44+00:00"
+    "checked_at": "2026-12-09T22:47:35+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
