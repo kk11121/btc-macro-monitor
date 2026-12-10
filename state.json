@@ -101,7 +101,7 @@
     }
   },
   "calendar": {
-    "fetched": "2026-12-09T13:23:29+00:00",
+    "fetched": "2026-12-10T09:23:43+00:00",
     "releases": {
       "cpi": [
         "2026-10-14",
@@ -226,8 +226,8 @@
       "hike_prob": 100.0,
       "expected_rate": 4.3145,
       "horizon_meeting": "2027-04-28",
-      "priced_bp": 70.4,
-      "as_of": "2026-12-10T08:23:42+00:00"
+      "priced_bp": 69.5,
+      "as_of": "2026-12-10T09:23:45+00:00"
     },
     "pre_meeting": {
       "2026-12-09": {
@@ -244,9 +244,9 @@
     "date": "2026-12-09"
   },
   "sosovalue": {
-    "remaining_month": 9474,
+    "remaining_month": 9472,
     "limit_month": 10000,
-    "checked_at": "2026-12-10T08:23:43+00:00"
+    "checked_at": "2026-12-10T09:23:45+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
