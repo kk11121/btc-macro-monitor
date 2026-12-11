@@ -218,20 +218,20 @@
     "notified": {
       "meeting": "2027-01-27",
       "cut_prob": 0.0,
-      "hike_prob": 100.0,
-      "expected_rate": 4.33,
+      "hike_prob": 73.5,
+      "expected_rate": 4.3087,
       "horizon_meeting": "2027-04-28",
-      "priced_bp": 74.5,
-      "as_of": "2026-12-09T19:23:36+00:00"
+      "priced_bp": 41.8,
+      "as_of": "2026-12-11T15:21:16+00:00"
     },
     "latest": {
       "meeting": "2027-01-27",
       "cut_prob": 0.0,
-      "hike_prob": 100.0,
-      "expected_rate": 4.303,
+      "hike_prob": 73.5,
+      "expected_rate": 4.3087,
       "horizon_meeting": "2027-04-28",
-      "priced_bp": 66.8,
-      "as_of": "2026-12-11T14:21:41+00:00"
+      "priced_bp": 41.8,
+      "as_of": "2026-12-11T15:21:16+00:00"
     },
     "pre_meeting": {
       "2026-12-09": {
@@ -243,14 +243,14 @@
     }
   },
   "fed_target": {
-    "lower": 3.75,
-    "upper": 4.0,
-    "date": "2026-12-09"
+    "lower": 4.0,
+    "upper": 4.25,
+    "date": "2026-12-11"
   },
   "sosovalue": {
-    "remaining_month": 9393,
+    "remaining_month": 9391,
     "limit_month": 10000,
-    "checked_at": "2026-12-11T14:23:34+00:00"
+    "checked_at": "2026-12-11T15:23:42+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
