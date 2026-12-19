@@ -71,21 +71,21 @@
     }
   },
   "summary": {
-    "last_date": "2026-12-19",
+    "last_date": "2026-12-20",
     "values": {
-      "dxy": 106.44100189208984,
+      "dxy": 106.29000091552734,
       "us10y": 4.979000091552734,
       "nasdaq": 24888.1796875,
       "vix": 17.389999389648438,
-      "usdt": 171724682787.72192,
-      "usdc": 69215000459.6529,
-      "btc_exchange": 2450857.03417728,
+      "usdt": 170179799807.40494,
+      "usdc": 69360646858.75137,
+      "btc_exchange": 2386245.29187942,
       "fear_greed": {
-        "value": 10.0,
+        "value": 12.0,
         "zone": "extreme_fear",
-        "date": "2026-12-18"
+        "date": "2026-12-19"
       },
-      "funding_rate": 6.97521803109e-05
+      "funding_rate": 4.87283066006e-05
     }
   },
   "schema_version": 3,
@@ -207,11 +207,11 @@
     "morning": {
       "meeting": "2027-01-27",
       "cut_prob": 0.0,
-      "hike_prob": 82.7,
-      "expected_rate": 4.3318,
+      "hike_prob": 85.0,
+      "expected_rate": 4.3375,
       "horizon_meeting": "2027-04-28",
-      "priced_bp": 44.7,
-      "as_of": "2026-12-18T22:47:40+00:00"
+      "priced_bp": 47.2,
+      "as_of": "2026-12-19T22:44:16+00:00"
     },
     "notified": {
       "meeting": "2027-01-27",
@@ -246,9 +246,9 @@
     "date": "2026-12-19"
   },
   "sosovalue": {
-    "remaining_month": 8923,
+    "remaining_month": 8921,
     "limit_month": 10000,
-    "checked_at": "2026-12-19T22:23:55+00:00"
+    "checked_at": "2026-12-19T22:47:42+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
