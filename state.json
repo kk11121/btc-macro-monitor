@@ -71,21 +71,21 @@
     }
   },
   "summary": {
-    "last_date": "2026-12-21",
+    "last_date": "2026-12-22",
     "values": {
-      "dxy": 106.44100189208984,
-      "us10y": 4.979000091552734,
-      "nasdaq": 24888.1796875,
-      "vix": 17.389999389648438,
-      "usdt": 170172599806.53973,
-      "usdc": 69332150221.42122,
-      "btc_exchange": 2385149.26426131,
+      "dxy": 106.13300323486328,
+      "us10y": 5.009999752044678,
+      "nasdaq": 25017.283203125,
+      "vix": 17.0,
+      "usdt": 170172599805.6879,
+      "usdc": 69117389745.39381,
+      "btc_exchange": 2502250.01608019,
       "fear_greed": {
-        "value": 13.0,
+        "value": 14.0,
         "zone": "extreme_fear",
-        "date": "2026-12-20"
+        "date": "2026-12-21"
       },
-      "funding_rate": 3.97155631883e-05
+      "funding_rate": -1.7981817492e-06
     }
   },
   "schema_version": 3,
@@ -157,12 +157,12 @@
       }
     },
     "core_pce": {
-      "release_date": "2026-11-25",
-      "fetched_at": "2026-11-25T13:27:00+00:00",
+      "release_date": "2026-12-23",
+      "fetched_at": "2026-12-21T22:47:34+00:00",
       "values": {
         "core_pce_mom": {
-          "sosovalue": 0.3,
-          "forexfactory": 0.3
+          "sosovalue": null,
+          "forexfactory": 0.2
         }
       }
     },
@@ -207,11 +207,11 @@
     "morning": {
       "meeting": "2027-01-27",
       "cut_prob": 0.0,
-      "hike_prob": 83.8,
-      "expected_rate": 4.3345,
+      "hike_prob": 85.0,
+      "expected_rate": 4.3375,
       "horizon_meeting": "2027-04-28",
-      "priced_bp": 44.7,
-      "as_of": "2026-12-20T22:42:53+00:00"
+      "priced_bp": 48.5,
+      "as_of": "2026-12-21T22:47:35+00:00"
     },
     "notified": {
       "meeting": "2027-01-27",
@@ -246,9 +246,9 @@
     "date": "2026-12-21"
   },
   "sosovalue": {
-    "remaining_month": 8807,
+    "remaining_month": 8804,
     "limit_month": 10000,
-    "checked_at": "2026-12-21T22:23:39+00:00"
+    "checked_at": "2026-12-21T22:47:35+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
