@@ -2,11 +2,6 @@
   "backfilled": true,
   "rows": [
     {
-      "date": "2026-07-01",
-      "value": -294619481.90999997,
-      "source": "tftc"
-    },
-    {
       "date": "2026-07-02",
       "value": 221719273.5,
       "source": "tftc"
@@ -599,6 +594,11 @@
     {
       "date": "2026-12-18",
       "value": 12551830.025,
+      "source": "sosovalue"
+    },
+    {
+      "date": "2026-12-21",
+      "value": -216714055.46,
       "source": "sosovalue"
     }
   ]
