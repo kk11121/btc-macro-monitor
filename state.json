@@ -26,8 +26,8 @@
   },
   "liquidity": {
     "m2sl": {
-      "date": "2026-10-01",
-      "value": 23532.8
+      "date": "2026-11-01",
+      "value": 23623.4
     },
     "walcl": {
       "date": "2026-12-16",
@@ -71,21 +71,21 @@
     }
   },
   "summary": {
-    "last_date": "2026-12-22",
+    "last_date": "2026-12-23",
     "values": {
       "dxy": 106.13300323486328,
-      "us10y": 5.009999752044678,
-      "nasdaq": 25017.283203125,
-      "vix": 17.0,
-      "usdt": 170172599805.6879,
-      "usdc": 69117389745.39381,
-      "btc_exchange": 2502250.01608019,
+      "us10y": 5.011000156402588,
+      "nasdaq": 24745.98046875,
+      "vix": 17.350000381469727,
+      "usdt": 170176711321.85666,
+      "usdc": 68906847524.48065,
+      "btc_exchange": 2426066.77712065,
       "fear_greed": {
-        "value": 14.0,
+        "value": 12.0,
         "zone": "extreme_fear",
-        "date": "2026-12-21"
+        "date": "2026-12-22"
       },
-      "funding_rate": -1.7981817492e-06
+      "funding_rate": 0.0001
     }
   },
   "schema_version": 3,
@@ -146,18 +146,18 @@
   },
   "forecasts": {
     "icsa": {
-      "release_date": "2026-12-17",
-      "fetched_at": "2026-12-17T13:27:00+00:00",
+      "release_date": "2026-12-24",
+      "fetched_at": "2026-12-22T22:47:38+00:00",
       "values": {
         "icsa": {
           "sosovalue": null,
-          "forexfactory": 195000.0
+          "forexfactory": 190000.0
         }
       }
     },
     "core_pce": {
       "release_date": "2026-12-23",
-      "fetched_at": "2026-12-21T22:47:34+00:00",
+      "fetched_at": "2026-12-22T22:47:38+00:00",
       "values": {
         "core_pce_mom": {
           "sosovalue": null,
@@ -209,8 +209,8 @@
       "hike_prob": 85.0,
       "expected_rate": 4.3375,
       "horizon_meeting": "2027-04-28",
-      "priced_bp": 48.5,
-      "as_of": "2026-12-21T22:47:35+00:00"
+      "priced_bp": 47.5,
+      "as_of": "2026-12-22T22:46:22+00:00"
     },
     "notified": {
       "meeting": "2027-01-27",
@@ -245,9 +245,9 @@
     "date": "2026-12-22"
   },
   "sosovalue": {
-    "remaining_month": 8748,
+    "remaining_month": 8744,
     "limit_month": 10000,
-    "checked_at": "2026-12-22T22:23:48+00:00"
+    "checked_at": "2026-12-22T22:47:38+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
