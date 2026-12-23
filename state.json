@@ -91,8 +91,8 @@
   "schema_version": 3,
   "core_pce": {
     "release": "2026-12-23",
-    "date": "2026-10-01",
-    "value": 131.312
+    "date": "2026-11-01",
+    "value": 131.71
   },
   "errors": {
     "calendar_employment_upcoming": {
@@ -224,11 +224,11 @@
     "latest": {
       "meeting": "2027-01-27",
       "cut_prob": 0.0,
-      "hike_prob": 82.7,
-      "expected_rate": 4.3318,
+      "hike_prob": 85.0,
+      "expected_rate": 4.3375,
       "horizon_meeting": "2027-04-28",
-      "priced_bp": 47.9,
-      "as_of": "2026-12-23T13:18:41+00:00"
+      "priced_bp": 48.7,
+      "as_of": "2026-12-23T14:20:22+00:00"
     },
     "pre_meeting": {
       "2026-12-09": {
@@ -245,9 +245,9 @@
     "date": "2026-12-23"
   },
   "sosovalue": {
-    "remaining_month": 8704,
+    "remaining_month": 8702,
     "limit_month": 10000,
-    "checked_at": "2026-12-23T13:32:08+00:00"
+    "checked_at": "2026-12-23T14:23:43+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
