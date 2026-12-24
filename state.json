@@ -41,7 +41,7 @@
   },
   "icsa": {
     "release": "2026-12-24",
-    "date": "2026-12-12",
+    "date": "2026-12-19",
     "value": 181000.0
   },
   "flows": {
@@ -228,7 +228,7 @@
       "expected_rate": 4.3375,
       "horizon_meeting": "2027-04-28",
       "priced_bp": 48.2,
-      "as_of": "2026-12-24T13:21:15+00:00"
+      "as_of": "2026-12-24T14:23:50+00:00"
     },
     "pre_meeting": {
       "2026-12-09": {
@@ -245,9 +245,9 @@
     "date": "2026-12-24"
   },
   "sosovalue": {
-    "remaining_month": 8643,
+    "remaining_month": 8641,
     "limit_month": 10000,
-    "checked_at": "2026-12-24T13:30:00+00:00"
+    "checked_at": "2026-12-24T14:23:51+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
