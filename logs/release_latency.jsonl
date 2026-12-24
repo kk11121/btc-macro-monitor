@@ -7,3 +7,4 @@
 {"release": "icsa", "release_date": "2026-12-10", "scheduled_at": "2026-12-10T13:30:00+00:00", "captured_at": "2026-12-10T13:35:01+00:00", "seconds": 301, "source": "fred"}
 {"release": "icsa", "release_date": "2026-12-17", "scheduled_at": "2026-12-17T13:30:00+00:00", "captured_at": "2026-12-17T13:32:04+00:00", "seconds": 125, "source": "sosovalue"}
 {"release": "core_pce", "release_date": "2026-12-23", "scheduled_at": "2026-12-23T13:30:00+00:00", "captured_at": "2026-12-23T13:32:08+00:00", "seconds": 128, "source": "sosovalue"}
+{"release": "icsa", "release_date": "2026-12-24", "scheduled_at": "2026-12-24T13:30:00+00:00", "captured_at": "2026-12-24T13:30:00+00:00", "seconds": 0, "source": "sosovalue"}
