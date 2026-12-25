@@ -232,7 +232,7 @@
       "expected_rate": 4.3375,
       "horizon_meeting": "2027-04-28",
       "priced_bp": 48.7,
-      "as_of": "2026-12-25T12:22:31+00:00"
+      "as_of": "2026-12-25T13:21:52+00:00"
     },
     "pre_meeting": {
       "2026-12-09": {
@@ -246,12 +246,12 @@
   "fed_target": {
     "lower": 4.0,
     "upper": 4.25,
-    "date": "2026-12-24"
+    "date": "2026-12-25"
   },
   "sosovalue": {
-    "remaining_month": 8589,
+    "remaining_month": 8587,
     "limit_month": 10000,
-    "checked_at": "2026-12-25T12:23:43+00:00"
+    "checked_at": "2026-12-25T13:23:42+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
