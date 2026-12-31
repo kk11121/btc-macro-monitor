@@ -30,8 +30,8 @@
       "value": 23623.4
     },
     "walcl": {
-      "date": "2026-12-23",
-      "value": 6758063.0
+      "date": "2026-12-30",
+      "value": 6750637.0
     }
   },
   "unrate": {
@@ -71,21 +71,21 @@
     }
   },
   "summary": {
-    "last_date": "2026-12-31",
+    "last_date": "2027-01-01",
     "values": {
-      "dxy": 106.95500183105469,
-      "us10y": 5.056000232696533,
-      "nasdaq": 24729.818359375,
-      "vix": 16.81999969482422,
-      "usdt": 169366307905.69644,
-      "usdc": 69000076196.76927,
-      "btc_exchange": 2382522.15768815,
+      "dxy": 107.4489974975586,
+      "us10y": 5.199999809265137,
+      "nasdaq": 24493.16796875,
+      "vix": 17.690000534057617,
+      "usdt": 169470651803.9789,
+      "usdc": 68820143468.4978,
+      "btc_exchange": 2418674.76136391,
       "fear_greed": {
-        "value": 10.0,
+        "value": 19.0,
         "zone": "extreme_fear",
-        "date": "2026-12-30"
+        "date": "2026-12-31"
       },
-      "funding_rate": 4.74279904397e-05
+      "funding_rate": 6.04462801316e-05
     }
   },
   "schema_version": 3,
@@ -220,11 +220,11 @@
     "morning": {
       "meeting": "2027-01-27",
       "cut_prob": 0.0,
-      "hike_prob": 85.0,
-      "expected_rate": 4.3375,
+      "hike_prob": 87.3,
+      "expected_rate": 4.3433,
       "horizon_meeting": "2027-04-28",
-      "priced_bp": 49.0,
-      "as_of": "2026-12-30T22:47:20+00:00"
+      "priced_bp": 57.6,
+      "as_of": "2026-12-31T22:47:28+00:00"
     },
     "notified": {
       "meeting": "2027-01-27",
@@ -259,11 +259,11 @@
     "date": "2026-12-31"
   },
   "sosovalue": {
-    "remaining_month": 8207,
+    "remaining_month": 8205,
     "limit_month": 10000,
-    "checked_at": "2026-12-31T22:23:36+00:00"
+    "checked_at": "2026-12-31T22:47:28+00:00"
   },
   "monthly": {
-    "last_month": "2026-11"
+    "last_month": "2026-12"
   }
 }
