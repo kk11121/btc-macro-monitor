@@ -58,14 +58,14 @@
       }
     },
     "exchange_netflow": {
-      "date": "2026-12-29",
-      "value": -865.9508189900007,
+      "date": "2026-12-30",
+      "value": -3038.9807084899985,
       "source": null,
       "outside": false,
       "band": {
-        "mean": -8236.395132363888,
-        "low": -77204.78140867653,
-        "high": 60731.99114394875,
+        "mean": -8196.418385177889,
+        "low": -77177.81951946816,
+        "high": 60784.98274911238,
         "samples": 90
       }
     }
@@ -241,8 +241,8 @@
       "hike_prob": 85.0,
       "expected_rate": 4.3375,
       "horizon_meeting": "2027-04-28",
-      "priced_bp": 49.2,
-      "as_of": "2026-12-31T02:44:33+00:00"
+      "priced_bp": 49.7,
+      "as_of": "2026-12-31T03:20:50+00:00"
     },
     "pre_meeting": {
       "2026-12-09": {
@@ -259,9 +259,9 @@
     "date": "2026-12-30"
   },
   "sosovalue": {
-    "remaining_month": 8263,
+    "remaining_month": 8261,
     "limit_month": 10000,
-    "checked_at": "2026-12-31T02:49:14+00:00"
+    "checked_at": "2026-12-31T03:23:39+00:00"
   },
   "monthly": {
     "last_month": "2026-11"
