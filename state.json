@@ -229,20 +229,20 @@
     "notified": {
       "meeting": "2027-01-27",
       "cut_prob": 0.0,
-      "hike_prob": 73.5,
-      "expected_rate": 4.3087,
+      "hike_prob": 89.6,
+      "expected_rate": 4.349,
       "horizon_meeting": "2027-04-28",
-      "priced_bp": 41.8,
-      "as_of": "2026-12-11T15:21:16+00:00"
+      "priced_bp": 54.9,
+      "as_of": "2027-01-01T03:19:27+00:00"
     },
     "latest": {
       "meeting": "2027-01-27",
       "cut_prob": 0.0,
-      "hike_prob": 87.3,
-      "expected_rate": 4.3433,
+      "hike_prob": 89.6,
+      "expected_rate": 4.349,
       "horizon_meeting": "2027-04-28",
-      "priced_bp": 54.5,
-      "as_of": "2027-01-01T02:21:33+00:00"
+      "priced_bp": 54.9,
+      "as_of": "2027-01-01T03:19:27+00:00"
     },
     "pre_meeting": {
       "2026-12-09": {
@@ -259,9 +259,9 @@
     "date": "2026-12-31"
   },
   "sosovalue": {
-    "remaining_month": 9992,
+    "remaining_month": 9990,
     "limit_month": 10000,
-    "checked_at": "2027-01-01T02:23:55+00:00"
+    "checked_at": "2027-01-01T03:23:38+00:00"
   },
   "monthly": {
     "last_month": "2026-12"
