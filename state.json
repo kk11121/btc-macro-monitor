@@ -242,7 +242,7 @@
       "expected_rate": 4.3433,
       "horizon_meeting": "2027-04-28",
       "priced_bp": 54.5,
-      "as_of": "2027-01-01T00:21:07+00:00"
+      "as_of": "2027-01-01T00:43:20+00:00"
     },
     "pre_meeting": {
       "2026-12-09": {
@@ -259,9 +259,9 @@
     "date": "2026-12-31"
   },
   "sosovalue": {
-    "remaining_month": 9998,
+    "remaining_month": 9996,
     "limit_month": 10000,
-    "checked_at": "2027-01-01T00:23:48+00:00"
+    "checked_at": "2027-01-01T00:45:49+00:00"
   },
   "monthly": {
     "last_month": "2026-12"
